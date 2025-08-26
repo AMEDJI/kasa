@@ -18,23 +18,36 @@ const Slideshow = ({ pictures }) => {
     );
   };
 
-  if (!pictures || pictures.length === 0) {
-    return null;
-  }
+  if (!pictures || pictures.length === 0) return null;
 
   return (
     <div className="slideshow">
       {pictures.length > 1 && (
         <>
-          <button className="prev" onClick={goToPrev}>
+          {/* ← ajoute un nom accessible, pas de changement visuel */}
+          <button
+            type="button"
+            className="prev"
+            aria-label="Précédente"
+            onClick={goToPrev}
+          >
             <FontAwesomeIcon icon={faChevronLeft} />
           </button>
-          <button className="next" onClick={goToNext}>
+
+          {/* → ajoute un nom accessible, pas de changement visuel */}
+          <button
+            type="button"
+            className="next"
+            aria-label="Suivante"
+            onClick={goToNext}
+          >
             <FontAwesomeIcon icon={faChevronRight} />
           </button>
         </>
       )}
+
       <img src={pictures[currentIndex]} alt={`Slide ${currentIndex + 1}`} />
+
       {pictures.length > 1 && (
         <div className="counter">
           {currentIndex + 1} / {pictures.length}
