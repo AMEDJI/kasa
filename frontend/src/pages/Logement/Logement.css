@@ -1,13 +1,25 @@
+/* Version desktop */
 .logement {
-  /* padding: 20px; */
-    padding: 40px 50px 20px 40px;
+  padding: 40px 50px 20px 40px;
+}
+.logement-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 20px;
+  margin-top: 20px;
 }
 
-.logement-header {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 20px;
-  gap: 20px;
+.logement h1 {
+  margin: 0 0 6px 0;
+  font-size: 32px;
+  line-height: 1.2;
+  color: #ff6060;
+  font-weight: 600;
+}
+.location {
+  margin: 0 0 12px;
+  color: #666;
 }
 
 .tags {
@@ -15,13 +27,35 @@
   gap: 10px;
   flex-wrap: wrap;
 }
-
 .tag {
   background: #ff6060;
-  color: white;
-  padding: 5px 10px;
+  color: #fff;
+  padding: 6px 12px;
   border-radius: 10px;
-  font-size: 0.9rem;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.meta {
+  display: flex;
+  /* align-items: center; */
+  gap: 16px;
+  justify-content: flex-end;
+  min-width: 260px;
+  flex-direction: column-reverse;
+}
+
+/* Étoiles */
+.rating {
+  display: flex;
+  gap: 6px;
+  font-size: 18px;
+}
+.star {
+  color: #e3e3e3;
+}
+.star.filled {
+  color: #ff6060;
 }
 
 .host {
@@ -30,12 +64,21 @@
   gap: 10px;
   text-align: right;
 }
-
 .host img {
   width: 60px;
   height: 60px;
   border-radius: 50%;
   object-fit: cover;
+}
+.host-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.host-info p {
+  margin: 0;
+  color: #ff6060;
+  font-weight: 500;
 }
 
 .logement-details {
@@ -43,72 +86,47 @@
   gap: 60px;
   margin-top: 20px;
 }
-
 .logement-details > * {
   flex: 1;
 }
-.rating {
-  margin-top: 10px;
-  display: flex;
-  gap: 5px;
-}
 
-.star {
-  color: #e3e3e3; /* gris clair pour étoiles vides */
-  font-size: 1.2rem;
-}
+/* Version Mobile */
+@media (min-width: 320px) and (max-width: 599px) {
+  .logement {
+    padding: 40px 10px 20px;
+  }
 
-.star.filled {
-  color: #ff6060; /* rouge Kasa */
-}
-.host {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-align: right;
-}
-
-.host-info {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end; /* texte et étoiles alignés à droite */
-}
-
-.rating {
-  margin-top: 5px;
-  display: flex;
-  gap: 5px;
-}
-
-.star {
-  color: #e3e3e3; /* gris clair pour étoiles vides */
-  font-size: 1.2rem;
-}
-
-.star.filled {
-  color: #ff6060; /* rouge Kasa */
-}
-
-
-/* 📱 Mobile */
-@media (max-width: 768px) {
   .logement-header {
+    display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    gap: 10px;
+  }
+  .meta {
+    width: 100%;
+    justify-content: space-between;
+    min-width: 0;
+    display: flex;
+    flex-direction: row;
+  }
+  .rating {
+    font-size: 14px;
+    margin-top: 12px;
+  }
+  .host img {
+    width: 40px;
+    height: 40px;
+  }
+  .host-info p {
+    font-size: 14px;
   }
 
   .host {
+    display: flex;
     flex-direction: row-reverse;
-    align-self: flex-end;
   }
-
   .logement-details {
     flex-direction: column;
+    gap: 12px;
+    margin-top: 12px;
   }
-
-  .logement-details > * {
-    width: 100%;
-  }
-  
 }
-

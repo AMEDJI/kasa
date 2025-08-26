@@ -42,37 +42,39 @@ const Logement = () => {
   return (
     <div className="logement">
       <Slideshow pictures={logement.pictures} />
-
       <div className="logement-header">
-        <div>
+        <div className="left">
           <h1>{logement.title}</h1>
-          <p>{logement.location}</p>
+          <p className="location">{logement.location}</p>
           <div className="tags">
             {logement.tags.map((tag, index) => (
               <span key={index} className="tag">{tag}</span>
             ))}
           </div>
         </div>
-        <div className="host">
-          <div className="host-info">
-            <p>{logement.host.name}</p>
-          <div className="rating">
-          {renderStars(Number(logement.rating))}
-        </div>
-  </div>
-  <img src={logement.host.picture} alt={logement.host.name} />
-</div>
+        <div className="meta">
+          <div className="rating">{renderStars(Number(logement.rating))}</div>
 
+          <div className="host">
+            <img src={logement.host.picture} alt={logement.host.name} />
+            <div className="host-info">
+              <p>{logement.host.name}</p>
+            </div>
+          </div>
+        </div>
       </div>
       <div className="logement-details">
-        <Collapse title="Description" content={logement.description} />
         <Collapse
+          variant="logement"
+          title="Description"
+          content={logement.description}
+        />
+        <Collapse
+          variant="logement"
           title="Équipements"
           content={
-            <ul>
-              {logement.equipments.map((eq, index) => (
-                <li key={index}>{eq}</li>
-              ))}
+            <ul style={{ paddingLeft: 18, margin: 0 }}>
+              {logement.equipments?.map((eq, i) => <li key={i}>{eq}</li>)}
             </ul>
           }
         />

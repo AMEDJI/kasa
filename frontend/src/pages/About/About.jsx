@@ -2,8 +2,8 @@
 import "./About.css";
 import Collapse from "../../components/Collapse/Collapse";
 import Banner from "../../components/Banner/Banner";
-import bannerAbout from "../../assets/images/banner-propos.png";
 import collapseData from "../../data/CollapseData.json";
+import bannerAbout from "../../assets/images/banner-propos.png";
 
 const About = () => {
   return (

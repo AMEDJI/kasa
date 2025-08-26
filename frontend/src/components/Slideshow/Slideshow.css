@@ -18,7 +18,7 @@
   transform: translateY(-50%);
   background: none;
   border: none;
-  font-size: 2rem;
+  font-size: 5rem;
   color: white;
   cursor: pointer;
   z-index: 2;
@@ -26,10 +26,14 @@
 
 .slideshow .prev {
   left: 15px;
+  padding: 5px;
+
 }
 
 .slideshow .next {
   right: 15px;
+  padding: 5px;
+
 }
 
 .slideshow .counter {
@@ -60,4 +64,5 @@
     font-size: 0.9rem;
     padding: 3px 8px;
   }
+
 }
